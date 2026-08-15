@@ -1,0 +1,19 @@
+using UnityEngine;
+
+public class CameraFlick : MonoBehaviour
+{
+    public Transform target;
+    public float flickSpeed = 50f; // ความเร็วในการสะบัดหน้าจอ
+
+    void Update()
+    {
+        if (Input.GetButton("Fire2") && target != null) // เมื่อกดคลิกขวา
+        {
+            Vector3 direction = target.position - transform.position;
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            
+            // สะบัดมุมกล้องไปยังเป้าหมายอย่างรวดเร็ว
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, flickSpeed * Time.deltaTime);
+        }
+    }
+}
